@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUMBER TO INFORMATION | @Eshucording</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --h-green: #00ff41; --bg: #050505; }
+        body { background: var(--bg); color: white; font-family: 'Rajdhani', sans-serif; background-image: radial-gradient(circle at center, #001a00 0%, #050505 100%); }
+        .cyber-card { background: rgba(0, 20, 0, 0.7); border: 1px solid rgba(0, 255, 65, 0.3); backdrop-filter: blur(10px); border-left: 4px solid var(--h-green); }
+        .terminal-input { background: rgba(0, 0, 0, 0.8); border: 1px solid var(--h-green); color: var(--h-green); font-family: 'Share Tech Mono', monospace; text-align: center; }
+        .cyber-btn { background: var(--h-green); color: black; font-weight: bold; transition: 0.3s; clip-path: polygon(5% 0, 100% 0, 100% 80%, 95% 100%, 0 100%, 0 20%); }
+        .cyber-btn:hover { transform: scale(1.02); box-shadow: 0 0 20px var(--h-green); }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <div class="max-w-2xl mx-auto px-4 pt-12 text-center">
+        <h2 class="text-sm font-mono text-[#00ff41] tracking-[0.4em] mb-2 uppercase">Number To Information</h2>
+        
+        <div class="mb-6 inline-block relative">
+            <div class="absolute inset-0 rounded-full border border-[#00ff41] animate-ping opacity-20"></div>
+            <img src="IMG_20250827_151209_476.jpg" alt="Dev" class="w-24 h-24 object-cover rounded-full border-2 border-[#00ff41]">
+        </div>
+
+        <div class="cyber-card p-6 mb-6">
+            <div class="flex justify-center items-center gap-2 mb-4 text-xs font-mono text-gray-400 uppercase">
+                <div class="w-2 h-2 bg-[#00ff41] rounded-full animate-pulse"></div> DB NODE ACTIVE
+            </div>
+            <input type="number" id="phoneInput" placeholder="Enter Mobile Number..." class="terminal-input w-full h-14 px-4 mb-4 text-xl">
+            <button onclick="fetchData()" id="searchBtn" class="cyber-btn w-full h-14 text-lg mb-4"><i class="fas fa-bolt mr-2"></i> FETCH INFORMATION</button>
+            <div class="text-sm font-mono">Developed by: <a href="https://t.me/Eshucording" class="text-[#00ff41] hover:underline font-bold">@Eshucording</a></div>
+            <a href="https://t.me/Eshucording" target="_blank" class="block mt-4 text-[10px] bg-white/5 py-2 rounded border border-white/10">CONTACT ADMIN</a>
+        </div>
+
+        <div class="cyber-card p-4 border-l-0 border-t-2 border-t-blue-500 bg-blue-900/10 mb-8">
+            <p class="text-sm mb-2 text-blue-200 font-bold">JOIN CHANNEL FOR MORE FREE TOOLS</p>
+            <a href="https://t.me/+A2l5QWv4U442NTg1" target="_blank" class="text-blue-400 hover:scale-105 transition"><i class="fab fa-telegram-plane mr-2"></i> JOIN NOW</a>
+        </div>
+
+        <div id="loading" class="hidden mt-10">
+            <div class="inline-block animate-spin text-[#00ff41] text-4xl mb-2"><i class="fas fa-spinner"></i></div>
+            <p class="font-mono text-xs text-gray-400">CONNECTING TO SECURE MAINFRAME...</p>
+        </div>
+
+        <div id="resultContainer" class="mt-8 space-y-4 text-left"></div>
+    </div>
+
+    <script>
+        async function tryFetch(url) {
+            const proxies = [
+                "https://api.allorigins.win/get?url=",
+                "https://corsproxy.io/?"
+            ];
+            
+            for (let proxy of proxies) {
+                try {
+                    const response = await fetch(proxy + encodeURIComponent(url));
+                    if (!response.ok) continue;
+                    const json = await response.json();
+                    // Handle AllOrigins vs CorsProxy structure
+                    const content = json.contents ? JSON.parse(json.contents) : json;
+                    return content;
+                } catch (e) { console.log("Proxy failed, trying next..."); }
+            }
+            return null;
+        }
+
+        async function fetchData() {
+            const phone = document.getElementById('phoneInput').value;
+            const resContainer = document.getElementById('resultContainer');
+            const loading = document.getElementById('loading');
+
+            if (!phone) return alert("Enter a number!");
+            resContainer.innerHTML = '';
+            loading.classList.remove('hidden');
+
+            const apiUrl = `https://akash-number-info-api.vercel.app/api/number?num=${phone}&key=AKASH_PAID3MONTH`;
+            const data = await tryFetch(apiUrl);
+
+            loading.classList.add('hidden');
+
+            if (data && data.success && data.result.results.length > 0) {
+                data.result.results.forEach((person, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'cyber-card p-6 fade-in mb-4';
+                    card.innerHTML = `
+                        <div class="text-[#00ff41] font-bold border-b border-green-900/50 pb-2 mb-4 text-xs uppercase">Record Cluster ${index + 1}</div>
+                        <div class="grid grid-cols-1 gap-2 font-mono text-sm">
+                            <p><span class="text-gray-500">NAME:</span> ${person.name || '---'}</p>
+                            <p><span class="text-gray-500">FATHER:</span> ${person.fname || '---'}</p>
+                            <p><span class="text-gray-500">PHONE:</span> <span class="text-[#00ff41]">${person.mobile}</span></p>
+                            <p><span class="text-gray-500">CNIC:</span> ${person.id || '---'}</p>
+                            <p class="text-xs mt-2"><span class="text-gray-500">ADDRESS:</span> ${person.address || 'N/A'}</p>
+                        </div>
+                    `;
+                    resContainer.appendChild(card);
+                });
+                if(confirm("Join channel for more?")) window.open("https://t.me/+A2l5QWv4U442NTg1", "_blank");
+            } else {
+                resContainer.innerHTML = `<div class="cyber-card p-6 text-center text-red-400">NO DATA OR API ERROR</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
